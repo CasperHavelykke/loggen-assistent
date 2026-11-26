@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from datetime import date
+from fastapi import FastAPI, HTTPException
 
 app = FastAPI()
 
@@ -30,6 +31,7 @@ async def hent_dag(dato: date) -> Dag:
     for d in DAGE:
         if d.dato == dato:
             return d
+    raise HTTPException(status_code=404, detail=f"Day {dato} not found")
 
 
 @app.get("/dage")
