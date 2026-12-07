@@ -29,3 +29,9 @@ def test_ukendt_dato_giver_404():
 def test_humoer_over_5_giver_422():
     response = client.post("/dage", json={"dato": "2026-12-07", "traening": "let", "humoer": 9, "tags": []})
     assert response.status_code == 422
+    
+
+def test_humoer_4_giver_200():
+    response = client.post("/dage", json={"dato": "2026-12-07", "traening": "let", "humoer": 4, "tags": []})
+    assert response.status_code == 200
+    assert response.json()["humoer"] == 4
