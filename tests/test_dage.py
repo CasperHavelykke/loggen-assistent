@@ -1,7 +1,20 @@
 from fastapi.testclient import TestClient
 from loggen_assistent.main import app
+from loggen_assistent.routers.dage import hent_alle_dage, Dag
 
 client = TestClient(app)
+
+
+def testdage() -> list[Dag]:
+    return [
+        Dag(dato="2026-01-01", traening="let", humoer=3, tags=["roeket", "loggen"]),
+        Dag(dato="2026-01-02", traening="haard", humoer=1, tags=["maling", "pejling"]),
+        Dag(dato="2026-01-03", traening="mellem", humoer=5, tags=["morgen"]),
+    ]
+
+
+app.dependency_overrides[hent_alle_dage] = testdage
+
 
 def test_sundhed_status():
     response = client.get("/sundhed")
@@ -12,13 +25,13 @@ def test_sundhed_status():
 def test_hent_alle_dage():
     response = client.get("/dage")
     assert response.status_code == 200
-    assert len(response.json()) == 4
+    assert len(response.json()) == 3
 
 
 def test_hent_dag_korret_giver_200():
-    response = client.get("/dage/2026-11-25")
+    response = client.get("/dage/2026-01-01")
     assert response.status_code == 200
-    assert response.json()["dato"] == "2026-11-25"
+    assert response.json()["dato"] == "2026-01-01"
 
 
 def test_ukendt_dato_giver_404():
