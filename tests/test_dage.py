@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 from loggen_assistent.main import app
-from loggen_assistent.routers.dage import hent_alle_dage, Dag
+from loggen_assistent.routers.dage import hent_alle_dage
+from loggen_assistent.models import Dag
 
 client = TestClient(app)
 

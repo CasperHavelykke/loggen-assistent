@@ -1,15 +1,8 @@
 from fastapi import HTTPException, Depends, APIRouter
-from pydantic import BaseModel, Field
 from datetime import date
+from ..models import Dag
 
 router = APIRouter(prefix="/dage")
-
-
-class Dag(BaseModel):
-    dato: date
-    traening: str
-    humoer: int = Field(ge=1, le=5)
-    tags: list[str]
 
 
 DAGE = [
