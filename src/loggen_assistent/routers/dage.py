@@ -1,35 +1,29 @@
 from fastapi import HTTPException, Depends, APIRouter
 from datetime import date
 from ..models import Dag
+from ..config import settings
+from ..data import laes_dage
 
 router = APIRouter(prefix="/dage")
 
 
-DAGE = [
-    Dag(dato="2026-11-24", traening="let", humoer=4, tags=["morgen"]),
-    Dag(dato="2026-11-25", traening="mellem", humoer=4, tags=["maling", "pejling"]),
-    Dag(dato="2026-11-26", traening="let", humoer=5, tags=["roeket", "loggen", "jobsoegning"]),
-    Dag(dato="2026-11-27", traening="haard", humoer=1, tags=["maling", "loggen"]),
-]
-
-
 def hent_alle_dage() -> list[Dag]:
-    return DAGE
+    return laes_dage(settings.data_mappe)
 
 
 @router.get("/{dato}", tags=["dage"])
 async def hent_dag(dato: date, dage: list[Dag] = Depends(hent_alle_dage)) -> Dag:
     for d in dage:
-        if d.dato == dato:
+        if d.date == dato:
             return d
     raise HTTPException(status_code=404, detail=f"Day {dato} not found")
 
 
 @router.get("", tags=["dage"])
-async def hent_dage(min_humoer: int | None = None, dage: list[Dag] = Depends(hent_alle_dage)) -> list[Dag]:
-    if min_humoer is None:
+async def hent_dage(min_mood: int | None = None, dage: list[Dag] = Depends(hent_alle_dage)) -> list[Dag]:
+    if min_mood is None:
         return dage
-    return [d for d in dage if d.humoer >= min_humoer]
+    return [d for d in dage if d.mood >= min_mood]
 
 
 @router.post("", tags=["dage"])

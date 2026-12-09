@@ -1,9 +1,19 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
+from pydantic.alias_generators import to_camel
 from datetime import date
 
 
+
 class Dag(BaseModel):
-    dato: date
-    traening: str
-    humoer: int = Field(ge=1, le=5)
-    tags: list[str]
+    model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
+    date: date
+    kcal: int | None = None
+    protein_g: int | None = None
+    weight_kg: float | None = None
+    sleep_hours: float | None = None
+    sleep_quality: int | None = None
+    mood: int | None = Field(default=None, ge=1, le=5)
+    energy: int | None = Field(default=None, ge=1, le=5)
+    did_exercise: bool | None = None
+    exercise_intensity: str | None = None
+    day_notes: str | None = None

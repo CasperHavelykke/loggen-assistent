@@ -1,0 +1,210 @@
+{
+  "_notes": {
+    "kcal": "Computed, not stored: carbsG*4 + proteinG*4 + fatG*9 + fiberG*2 + alcoholUnits*100",
+    "carbsG": "Excludes fibre (EU label convention). fiberG is separate and counts 2 kcal/g.",
+    "saturatedFatG": "Subset of fatG, not additive.",
+    "alcoholUnits": "Each unit adds 100 kcal to the day total automatically."
+  },
+
+  "dayEntries": [
+    {
+      "date": "2026-01-15",
+      "kcal": 2180,
+      "carbsG": 210,
+      "proteinG": 120,
+      "fatG": 70,
+      "fiberG": 28,
+      "saturatedFatG": 15,
+      "alcoholUnits": 0,
+      "drinkKcal": 0,
+      "weightKg": 70.0,
+      "waistCm": 80.0,
+      "sleepHours": 7.5,
+      "sleepQuality": 3,
+      "mood": 4,
+      "energy": 3,
+      "didExercise": true,
+      "exerciseIntensity": "medium",
+      "dayNotes": "Sample note.",
+      "healthNotes": null,
+      "workNotes": null,
+      "wentWell": "Sample entry.",
+      "nextStep": "Sample next step.",
+      "updatedAt": "2026-01-15T20:00:00Z"
+    },
+    {
+      "date": "2026-01-16",
+      "kcal": 1950,
+      "carbsG": 180,
+      "proteinG": 110,
+      "fatG": 65,
+      "fiberG": 22,
+      "saturatedFatG": 18,
+      "alcoholUnits": 2,
+      "drinkKcal": 200,
+      "weightKg": null,
+      "waistCm": null,
+      "sleepHours": 6.0,
+      "sleepQuality": 2,
+      "mood": 3,
+      "energy": 2,
+      "didExercise": false,
+      "exerciseIntensity": null,
+      "dayNotes": null,
+      "healthNotes": null,
+      "workNotes": null,
+      "wentWell": null,
+      "nextStep": null,
+      "updatedAt": "2026-01-16T21:30:00Z"
+    }
+  ],
+
+  "supplements": [
+    {
+      "id": 1,
+      "name": "Supplement A",
+      "defaultDoseAmount": 10,
+      "defaultDoseUnit": "g",
+      "defaultTimeOfDay": "morning",
+      "notes": null,
+      "archived": false
+    },
+    {
+      "id": 2,
+      "name": "Supplement B",
+      "defaultDoseAmount": 1,
+      "defaultDoseUnit": "mg",
+      "defaultTimeOfDay": "night",
+      "notes": "Sample note on the supplement.",
+      "archived": false
+    }
+  ],
+
+  "supplementIntakes": [
+    {
+      "id": 101,
+      "supplementId": 1,
+      "name": "Supplement A",
+      "date": "2026-01-15",
+      "doseAmount": 10,
+      "doseUnit": "g",
+      "timeOfDay": "morning",
+      "note": null
+    },
+    {
+      "id": 102,
+      "supplementId": 2,
+      "name": "Supplement B",
+      "date": "2026-01-15",
+      "doseAmount": 1,
+      "doseUnit": "mg",
+      "timeOfDay": "night",
+      "note": "Sample note on the intake."
+    }
+  ],
+
+  "recipes": [
+    {
+      "id": 1,
+      "title": "Sample recipe",
+      "servings": 4,
+      "kcalPerServing": 450,
+      "carbsG": 40,
+      "proteinG": 30,
+      "fatG": 18,
+      "fiberG": 6,
+      "saturatedFatG": 4,
+      "ingredients": "200 g ingredient one\n150 g ingredient two\n1 tsk ingredient three\nOptional:\n50 g ingredient four",
+      "steps": "First step.\nSecond step.\nThird step.",
+      "notes": "Free-text notes: tips, keeping time, variations.",
+      "sourceName": null,
+      "sourceUrl": null,
+      "hasImage": false,
+      "createdAt": "2026-01-10T12:00:00Z",
+      "updatedAt": "2026-01-12T09:00:00Z"
+    }
+  ],
+
+  "planItems": [
+    {
+      "id": 1,
+      "kind": "nutrition",
+      "title": "Daily macro targets",
+      "label": "Daily macro targets",
+      "scheduleType": "interval",
+      "intervalDays": 1,
+      "weekdays": null,
+      "anchorDate": "2026-01-01",
+      "endDate": null,
+      "timeOfDay": null,
+      "kcalTarget": 2200,
+      "kcalMax": 2400,
+      "proteinTargetG": 100,
+      "proteinMaxG": 150,
+      "fatMaxG": 90,
+      "fiberTargetG": 25,
+      "saturatedFatMaxG": 20,
+      "carbsTargetG": null,
+      "carbsMaxG": null,
+      "doseTarget": null,
+      "doseUnit": null,
+      "minutesPlanned": null,
+      "projectId": null,
+      "supplementId": null,
+      "workoutTemplateId": null,
+      "paused": false
+    },
+    {
+      "id": 2,
+      "kind": "supplement",
+      "title": "Supplement A",
+      "label": "Supplement A",
+      "scheduleType": "interval",
+      "intervalDays": 1,
+      "weekdays": null,
+      "anchorDate": "2026-01-01",
+      "endDate": null,
+      "timeOfDay": "Morning",
+      "doseTarget": 10,
+      "doseUnit": "g",
+      "paused": false
+    },
+    {
+      "id": 3,
+      "kind": "training",
+      "title": "Workout",
+      "label": "Workout",
+      "scheduleType": "weekdays",
+      "weekdays": "0,2,4",
+      "intervalDays": null,
+      "anchorDate": null,
+      "endDate": null,
+      "timeOfDay": "17:00",
+      "workoutTemplateId": 1,
+      "paused": false
+    },
+    {
+      "id": 4,
+      "kind": "reminder",
+      "title": "Sample reminder",
+      "label": "Sample reminder",
+      "scheduleType": "once",
+      "anchorDate": "2026-02-01",
+      "intervalDays": null,
+      "weekdays": null,
+      "endDate": null,
+      "timeOfDay": null,
+      "paused": false
+    }
+  ],
+
+  "customParameters": [
+    { "id": 1, "name": "Parameter one", "unit": "scale 0-3" },
+    { "id": 2, "name": "Parameter two", "unit": "cm" }
+  ],
+
+  "customParameterValues": [
+    { "parameterId": 1, "date": "2026-01-15", "value": 2 },
+    { "parameterId": 2, "date": "2026-01-15", "value": 80 }
+  ]
+}
