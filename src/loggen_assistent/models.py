@@ -17,3 +17,10 @@ class Dag(BaseModel):
     did_exercise: bool | None = None
     exercise_intensity: str | None = None
     day_notes: str | None = None
+
+
+class ChatRequest(BaseModel):
+    spoergsmaal: str
+
+class ChatResponse(BaseModel):
+    svar: str
