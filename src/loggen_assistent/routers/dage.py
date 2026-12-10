@@ -20,10 +20,23 @@ async def hent_dag(dato: date, dage: list[Dag] = Depends(hent_alle_dage)) -> Dag
 
 
 @router.get("", tags=["dage"])
-async def hent_dage(min_mood: int | None = None, dage: list[Dag] = Depends(hent_alle_dage)) -> list[Dag]:
-    if min_mood is None:
-        return dage
-    return [d for d in dage if d.mood >= min_mood]
+async def hent_dage(
+    min_mood: int | None = None, 
+    fra: date | None = None, 
+    til: date | None = None, 
+    did_exercise: bool | None = None, 
+    dage: list[Dag] = Depends(hent_alle_dage)
+    ) -> list[Dag]:
+    resultat = dage
+    if min_mood is not None:
+        resultat = [d for d in resultat if d.mood >= min_mood]
+    if fra is not None:
+        resultat = [d for d in resultat if fra <= d.date]
+    if til is not None:
+        resultat = [d for d in resultat if til >= d.date]
+    if did_exercise is not None:
+        resultat = [d for d in resultat if d.did_exercise == did_exercise]
+    return resultat
 
 
 @router.post("", tags=["dage"])

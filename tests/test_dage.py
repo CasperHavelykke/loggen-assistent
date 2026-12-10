@@ -8,9 +8,9 @@ client = TestClient(app)
 
 def eksempel_dage() -> list[Dag]:
     return [
-        Dag(date="2026-01-01", exercise_intensity="let", mood=3),
-        Dag(date="2026-01-02", exercise_intensity="haard", mood=1),
-        Dag(date="2026-01-03", exercise_intensity="mellem", mood=5),
+        Dag(date="2026-01-01", did_exercise="true", exercise_intensity="let", mood=3),
+        Dag(date="2026-01-02", did_exercise="false", exercise_intensity="", mood=1),
+        Dag(date="2026-01-03", did_exercise="true", exercise_intensity="mellem", mood=5),
     ]
 
 
@@ -49,3 +49,39 @@ def test_mood_4_giver_200():
     response = client.post("/dage", json={"date": "2026-12-07", "exercise_intensity": "light", "mood": 4})
     assert response.status_code == 200
     assert response.json()["mood"] == 4
+
+    
+def test_fra_filter():
+    response = client.get("/dage?fra=2026-01-02")
+    assert response.status_code == 200
+    assert len(response.json()) == 2
+
+    
+def test_til_filter():
+    response = client.get("/dage?til=2026-01-02")
+    assert response.status_code == 200
+    assert len(response.json()) == 2
+
+    
+def test_til_fra_filter():
+    response = client.get("/dage?fra=2026-01-02&til=2026-01-02")
+    assert response.status_code == 200
+    assert len(response.json()) == 1
+
+    
+def test_mood_til_filter():
+    response = client.get("/dage?min_mood=3&til=2026-01-02")
+    assert response.status_code == 200
+    assert len(response.json()) == 1
+
+    
+def test_did_exercise_true_filter():
+    response = client.get("/dage?did_exercise=true")
+    assert response.status_code == 200
+    assert len(response.json()) == 2
+
+
+def test_did_exercise_false_filter():
+    response = client.get("/dage?did_exercise=false")
+    assert response.status_code == 200
+    assert len(response.json()) == 1
