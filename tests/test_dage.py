@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 from loggen_assistent.main import app
 from loggen_assistent.routers.dage import hent_alle_dage
+from loggen_assistent.routers import chat
 from loggen_assistent.models import Dag
 
 client = TestClient(app)
@@ -85,3 +86,15 @@ def test_did_exercise_false_filter():
     response = client.get("/dage?did_exercise=false")
     assert response.status_code == 200
     assert len(response.json()) == 1
+
+
+def test_chat_giver_svar(monkeypatch):
+    monkeypatch.setattr(chat, "spoerg", lambda spoergsmaal, dage: "fake svar")
+    response = client.post("/chat", json={"spoergsmaal": "..."})
+    assert response.status_code == 200
+    assert response.json()["svar"] == "fake svar"
+
+    
+def test_chat_uden_spoergsmaal_giver_422():
+    response = client.post("/chat", json={})
+    assert response.status_code == 422
