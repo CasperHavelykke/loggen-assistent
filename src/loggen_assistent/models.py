@@ -1,7 +1,7 @@
-from pydantic import BaseModel, Field, ConfigDict
-from pydantic.alias_generators import to_camel
 from datetime import date
 
+from pydantic import BaseModel, ConfigDict, Field
+from pydantic.alias_generators import to_camel
 
 
 class Dag(BaseModel):
@@ -21,6 +21,7 @@ class Dag(BaseModel):
 
 class ChatRequest(BaseModel):
     spoergsmaal: str
+
 
 class ChatResponse(BaseModel):
     svar: str

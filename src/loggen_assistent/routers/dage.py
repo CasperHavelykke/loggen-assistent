@@ -1,8 +1,11 @@
-from fastapi import HTTPException, Depends, APIRouter
 from datetime import date
-from ..models import Dag
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException
+
 from ..config import settings
 from ..data import laes_dage
+from ..models import Dag
 
 router = APIRouter(prefix="/dage")
 
@@ -12,7 +15,9 @@ def hent_alle_dage() -> list[Dag]:
 
 
 @router.get("/{dato}", tags=["dage"])
-async def hent_dag(dato: date, dage: list[Dag] = Depends(hent_alle_dage)) -> Dag:
+async def hent_dag(
+    dato: date, dage: Annotated[list[Dag], Depends(hent_alle_dage)]
+) -> Dag:
     for d in dage:
         if d.date == dato:
             return d
@@ -21,12 +26,12 @@ async def hent_dag(dato: date, dage: list[Dag] = Depends(hent_alle_dage)) -> Dag
 
 @router.get("", tags=["dage"])
 async def hent_dage(
-    min_mood: int | None = None, 
-    fra: date | None = None, 
-    til: date | None = None, 
-    did_exercise: bool | None = None, 
-    dage: list[Dag] = Depends(hent_alle_dage)
-    ) -> list[Dag]:
+    dage: Annotated[list[Dag], Depends(hent_alle_dage)],
+    min_mood: int | None = None,
+    fra: date | None = None,
+    til: date | None = None,
+    did_exercise: bool | None = None,
+) -> list[Dag]:
     resultat = dage
     if min_mood is not None:
         resultat = [d for d in resultat if d.mood >= min_mood]
@@ -40,5 +45,7 @@ async def hent_dage(
 
 
 @router.post("", tags=["dage"])
-async def opret_dag(dag: Dag, dage: list[Dag] = Depends(hent_alle_dage)) -> Dag:
+async def opret_dag(
+    dag: Dag, dage: Annotated[list[Dag], Depends(hent_alle_dage)]
+) -> Dag:
     return dag
