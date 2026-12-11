@@ -1,0 +1,17 @@
+# Python-generated files
+.git
+__pycache__
+.pytest_cache
+.ruff_cache
+
+# Virtual environments
+.venv
+
+# Personal data
+data/
+
+# Secrets
+.env
+
+# Editor
+.vscode
